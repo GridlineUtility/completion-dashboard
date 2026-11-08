@@ -3,7 +3,8 @@ const fs   = require('fs');
 const path = require('path');
 
 const BASE = 'C:\\Users\\dvcha\\Gridline Utility Group\\Gridline Utility Group - Documents\\02. Productivity Dashboards\\01. Weekly Ticket Count\\';
-const FILES = fs.readdirSync(BASE).filter(f => /^CompletionDetailReportByMemberCode.*\.xlsx?$/i.test(f)).map(f => BASE + f);
+// Files numbered (0), (00), (000) are multi-week historical exports and are excluded.
+const FILES = fs.readdirSync(BASE).filter(f => /^CompletionDetailReportByMemberCode \([1-9]\d*\)\.xlsx?$/i.test(f)).map(f => BASE + f);
 
 function excelToDate(serial) {
   if (!serial || isNaN(serial)) return null;
